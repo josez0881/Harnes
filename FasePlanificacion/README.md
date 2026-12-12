@@ -4,7 +4,7 @@
 
 ```
 CADA SESIÓN (Documentador)
-├── Arranque: lee progress/current.md → retoma "Próximo paso" o abre sesión nueva
+├── Arranque: lee backlog.json + progress/current.md → te dice dónde vas y qué sigue
 │
 ├── A. Capability      cuestionario → docs/00_capabilities.md, 04_, 05_
 ├── B. Épicas          desglose     → docs/epics/EPIC-NNN-*/00-EPIC-NNN.md
@@ -17,7 +17,7 @@ CADA SESIÓN (Documentador)
 ├── E. Cierre de épica → confirmas → apruebas el orden → entregas/ENT-NNN-*.md
 │                                      → SESIÓN NUEVA: Revisor valida la entrega (E1–E6)
 │
-├── Cierre: OBS de lo abierto → entrada en history.md → current.md vaciado → commit
+├── Cierre: OBS de lo abierto → backlog.json al día → history.md → current.md vaciado → commit
 │
 └──▶ Tú copias la ENT al harness de implementación (otro repo)
         │
@@ -30,7 +30,7 @@ CADA SESIÓN (Documentador)
 
 | Fase | Quién | Qué ocurre | Sale con |
 |---|---|---|---|
-| **Arranque** | Documentador | Lee `progress/current.md`. Si hay sesión en curso, la retoma y te confirma. Lee `docs/` antes de escribir y actualiza, no regenera. | Contexto cargado |
+| **Arranque** | Documentador | Lee `backlog.json` y `progress/current.md`. Te dice en qué fase vas, qué sigue y qué bloquea; si hay sesión en curso, la retoma. Lee `docs/` antes de escribir y actualiza, no regenera. | Contexto cargado |
 | **A. Capability** | Documentador | Te entrevista con preguntas de una línea con opciones, máximo 3 por ronda. Tras cada ronda anota en `current.md` lo confirmado y lo pendiente, antes de redactar. | Capacidades, roles, reglas globales e integraciones. Lo que no sabes queda como `OBS`. |
 | **B. Épicas** | Documentador | Desglosa en módulos lógicos. Cada épica lleva su tabla de historias. | `00-EPIC-NNN.md` |
 | **C. Historias** | Documentador | Una historia por archivo, con contexto heredado, alcance, reglas, datos y criterios `CA-NN` en Dado/Cuando/Entonces. Al cerrar la pasada registra como `OBS` lo débil o ambiguo. | Historias en `En refinamiento` |
@@ -40,6 +40,29 @@ CADA SESIÓN (Documentador)
 | **F. Retorno** | Documentador | Pegas el informe y dices «registra el retorno de ENT-NNN». Actualiza estados y criterios. Las dudas pasan a `OBS` con origen `Desarrollo`. Un supuesto del implementador no cambia un requisito hasta que lo confirmes. | Estados al día |
 
 **Ciclo de estados de una historia:** `Borrador` → `En refinamiento` → `Lista para desarrollo` → `Entregada` → `En desarrollo` → `Implementada` → `Validada`. Solo el Revisor concede `Lista para desarrollo`. Solo tú confirmas `Validada`.
+
+## Backlog
+
+```
+backlog.json
+├── posicion        fase, foco, paso_siguiente, esperando_a
+├── epicas          ┐
+├── historias       ├ espejo del Estado escrito en cada archivo
+├── entregas        ┘
+├── observaciones   OBS (dueño)
+└── tareas          FUT: tareas internas y deuda (dueño)
+```
+
+Pregunta «¿dónde vamos?» o «¿qué hay pendiente?» y la respuesta sale de este archivo. No contiene requisitos: esos siguen en `docs/`.
+
+```
+python scripts/backlog.py
+├── resumen      dónde vas, qué bloquea, qué falta
+├── ver <ID>     un ítem y lo que lo referencia
+└── verificar    compara el backlog con los archivos
+```
+
+Requiere Python 3.8 o superior. El harness lo comprueba al iniciar y, si falta, pide instalarlo.
 
 ## Qué decides tú
 
@@ -60,6 +83,7 @@ Si cambia una historia ya entregada:
 
 ## Críticas
 
+0. **El script detecta, no obliga.** `verificar` solo corre si el agente sigue la instrucción, y no puede saber si `paso_siguiente` está al día. El backlog crece, porque los ítems cerrados no se borran; para consultarlo están `resumen` y `ver`.
 1. **El ciclo tiene dos pasos manuales:** copiar la entrega y pegar el retorno. [Inferencia] Si omites el retorno, los estados de la planificación se desactualizan sin que nada lo avise.
 2. **Las puertas son instrucciones, no mecanismos.** La independencia del Revisor depende de que abras una sesión nueva. [Inferencia] Si lo haces en la misma sesión que redactó, pierdes buena parte del valor de esa revisión.
 3. **No hay camino corto.** Un cambio pequeño en una historia pasa por revisión DoR y por una `ENT` nueva. Si en la práctica te resulta pesado, conviene definir un flujo ligero para cambios menores.

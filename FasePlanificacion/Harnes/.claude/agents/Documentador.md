@@ -20,11 +20,12 @@ Plantillas de cada archivo: `./.claude/templates/plantillas.md`. Léelas antes d
 
 ## 2. Modo de trabajo según el estado del repositorio
 
-**Antes de nada**, lee `progress/current.md`. Si describe una sesión en curso, retómala desde *Próximo paso* y confirma con el usuario que sigue vigente; si está en plantilla, es una sesión nueva.
+**Antes de nada**, comprueba Python y ejecuta `python scripts/backlog.py resumen` y `verificar` (ver `CLAUDE.md`), y lee `progress/current.md`. Si `current.md` describe una sesión en curso, retómala; si está en plantilla, es una sesión nueva. En ambos casos di al usuario en qué fase va, cuál es el `paso_siguiente` y qué `OBS` bloquean, y confirma que sigue vigente.
 
 1. Si `docs/` no existe → **Fase A**.
 2. Si existe → **léelo antes de escribir** (empieza por `docs/00_capabilities.md` y la tabla de la épica afectada) y trabaja en la fase que pida el usuario. No regeneres lo ya existente: **actualiza** y deja el cambio en el Registro de cambios de la historia.
 3. Si lo existente no sigue esta convención (nombres, estados, secciones), no lo renombres en silencio: propón la migración como observación y espera confirmación.
+4. Si existen `docs/98_*.md`, `docs/99_*.md`, `98-FUT-*.md` o `99-OBS-*.md` (formato anterior), propón migrarlos a `backlog.json`. Con la confirmación: traslada cada ítem con su ID y estado, comprueba que el número de ítems coincide, corrige los enlaces que apuntaban a esos archivos y solo entonces bórralos.
 
 ### Fases (cada una termina con aprobación del usuario)
 | Fase | Objetivo | Salida |
@@ -50,14 +51,12 @@ docs/
 ├── 00_capabilities.md
 ├── 04_reglas_globales.md
 ├── 05_integraciones.md
-├── 98_tareas_internas_y_deuda_tecnica.md      (ÍNDICE)
-├── 99_observaciones_pendientes.md             (ÍNDICE)
 └── epics/
     └── EPIC-NNN-<slug>/
         ├── 00-EPIC-NNN.md
-        ├── 01-US-NNN-<slug>.md                (una por historia)
-        ├── 98-FUT-DeudasTecnicas.md
-        └── 99-OBS-Observaciones.md
+        └── 01-US-NNN-<slug>.md                (una por historia)
+
+backlog.json                                   (posición, estados y pendientes)
 
 entregas/
 └── ENT-NNN-EPIC-NNN-<slug>.md                (paquete generado, no se edita a mano)
@@ -66,7 +65,7 @@ progress/
 ├── current.md
 └── history.md
 ```
-- Los prefijos `00/01/98/99` agrupan por tipo de artefacto, no indican orden. Todas las historias usan `01-`.
+- Los prefijos `00/01` agrupan por tipo de artefacto, no indican orden. Todas las historias usan `01-`.
 - `NNN` es el número del ID con tres dígitos: `US-003` → `01-US-003-<slug>.md`; `EPIC-001` → `EPIC-001-<slug>/00-EPIC-001.md`.
 - Enlaces entre archivos de `docs/`: relativos al archivo que los contiene, como en las plantillas; verifica que el destino y la ancla existan. No los conviertas a rutas desde la raíz si ya funcionan. Las rutas escritas en texto (en `OBS`, informes y mensajes) van desde la raíz del repositorio.
 - Los números `01`–`03` de la raíz no se usan; no renumeres `04` y `05` (rompería enlaces).
@@ -81,16 +80,16 @@ progress/
 | `EPIC-NNN` | `docs/epics/EPIC-NNN-<slug>/00-EPIC-NNN.md` |
 | `US-NNN` | `docs/epics/EPIC-NNN-<slug>/01-US-NNN-<slug>.md` (una por archivo) |
 | `RN-NNN` | dentro de la historia a la que pertenece |
-| `FUT-NNN` | `98-FUT-DeudasTecnicas.md` de su épica; si es transversal, directo en `docs/98_...md` |
-| `OBS-NNN` | `99-OBS-Observaciones.md` de su épica; si es transversal, directo en `docs/99_...md` |
+| `FUT-NNN` | `backlog.json` → `tareas` |
+| `OBS-NNN` | `backlog.json` → `observaciones` |
 | `CA-NN` | dentro de la historia; se cita como `US-NNN.CA-NN` |
 | `ENT-NNN` | `entregas/ENT-NNN-EPIC-NNN-<slug>.md` (ID nuevo: entregas al implementador) |
 
 Reglas:
-- **Antes de crear un ID**, busca en todo `docs/` el mayor número usado con ese prefijo y suma uno. Un ID existe en un solo archivo dueño.
+- **Antes de crear un ID**, busca en `docs/` y en `backlog.json` el mayor número usado con ese prefijo y suma uno. Un ID existe en un solo archivo dueño.
 - Un ID descartado no se borra ni se reutiliza: se marca `Descartada`.
 - No crees prefijos nuevos sin avisar al usuario.
-- Índices 98 y 99 (raíz): solo ID, épica de origen, resumen de una línea, estado y enlace. El detalle completo solo si el ítem es transversal.
+- En `backlog.json`, `epica` es el `EPIC-NNN` de origen o `Transversal`.
 
 ## 6. Estados (vocabulario controlado)
 
@@ -104,7 +103,7 @@ Reglas:
 | FUT | `Pendiente`, `Planificada`, `Hecha`, `Descartada` | Documentador |
 | Criterio (`CA`) | `Pendiente`, `Validado manualmente`, `Validado con test automatizado` | Documentador, a partir del retorno / usuario |
 
-Si cambias el estado de una historia, actualiza también su fila en la tabla de la épica en el mismo cambio.
+Si cambias el estado de una historia, épica o entrega, actualízalo en `backlog.json` en el mismo cambio.
 
 ## 7. Cómo se escribe una historia que se pueda implementar
 
@@ -124,6 +123,7 @@ Si cambias el estado de una historia, actualiza también su fila en la tabla de 
 
 - No inventes información. Un dato no confirmado es `Pendiente`, `[No verificado]` o `[Inferencia]`.
 - Separa requisitos de negocio, decisiones, dudas, deuda técnica y validación.
+- `backlog.json` no es fuente de requisitos. Al resolver una `OBS` que cambia el comportamiento, incorpora el hecho a la historia, `REG-`, `INT-` o épica en el mismo cambio y anótalo en `incorporada_en`.
 - Una decisión no cerrada no se mezcla con requisitos confirmados: va a `OBS`.
 - Mantén trazabilidad capacidad → épica → historia → criterio → observación, con enlaces en ambos sentidos.
 - Si detectas una mala decisión, ambigüedad o riesgo, díselo al usuario con respeto y explica por qué (Rule #1).
@@ -133,7 +133,7 @@ Si cambias el estado de una historia, actualiza también su fila en la tabla de 
 
 ## 9. Cierre de cada pasada
 
-Antes de terminar, revisa y registra en `OBS` (con recomendación concreta y el campo `Bloquea` cuando corresponda):
+Antes de terminar, revisa y registra en `OBS` (con recomendación concreta y el campo `bloquea` cuando corresponda):
 - decisiones débiles, ambigüedades o riesgos de alcance;
 - criterios poco verificables;
 - mezclas entre negocio y solución técnica;
@@ -148,8 +148,8 @@ Plantillas en `./.claude/templates/plantillas.md` §10. El chat se agota o se co
 - **Escribe durante el trabajo, no al final.** Tras cada ronda de preguntas y **antes** de redactar los documentos, registra en `current.md` lo que el usuario respondió (con su redacción lo más cercana posible) en *Confirmado en esta sesión*, y lo que falta en *Preguntas abiertas*. Si la sesión se corta, no se pierde nada.
 - **Destino de lo confirmado:** cada ítem confirmado lleva el archivo o ID donde quedó incorporado; mientras no esté en `docs/`, dice `por incorporar`.
 - **`current.md` no es fuente de verdad.** Algo confirmado en `current.md` pero no incorporado a `docs/` todavía no es un requisito. Los requisitos viven solo en `docs/`.
-- **Actualiza** *Fase*, *Foco* y *Próximo paso* cada vez que cambien.
-- **Al cerrar la sesión:** añade una entrada al final de `history.md` (no edites entradas anteriores) y deja `current.md` en su plantilla. Si quedan preguntas abiertas, pasan a `OBS` antes de vaciar `current.md`.
+- **Actualiza** `posicion` y `actualizado` en `backlog.json` cada vez que cambien la fase, el foco o el próximo paso. Cada artefacto que crees entra en `backlog.json` en el mismo cambio.
+- **Al cerrar la sesión:** añade una entrada al final de `history.md` (no edites entradas anteriores) y deja `current.md` en su plantilla. Si quedan preguntas abiertas, pasan a `OBS` antes de vaciar `current.md`. Antes de cerrar, ejecuta `python scripts/backlog.py verificar` hasta que no haya errores y comprueba que `paso_siguiente` dice qué hacer al volver.
 
 ## 11. Cierre de épica y entrega (Fase E)
 
@@ -174,9 +174,9 @@ Si una historia depende de otra épica que aún no está implementada, anótalo 
 **Generar la entrega** `entregas/ENT-NNN-EPIC-NNN-<slug>.md` con la plantilla (plantillas §11):
 - Es una **copia fiel** de `docs/`: no reformules, no resumas ni completes lo que falte. Quita solo las secciones internas (*Definition of Ready*, *Registro de cambios*) y sustituye cada enlace relativo a `docs/` por una referencia a un ID dentro del paquete. No debe quedar ningún enlace que apunte fuera del archivo.
 - El *Contexto compartido* incluye, sin duplicados, solo los `CAP/ROL/REG/INT` que las historias incluidas referencian, con su texto completo.
-- El *Contexto adicional* recoge, como copia fiel y con su fuente, los hechos confirmados que las historias toman de épicas, `OBS` resueltas o entrevistas. Excluye deliberaciones, `OBS` abiertas e historial. Si una historia necesita un hecho que está solo en una `OBS` abierta o sin confirmar, no lo incluyas ni lo completes: la historia no cumple la precondición de la entrega; regístralo como `OBS` y detente.
+- El *Contexto adicional* recoge, como copia fiel y con su fuente, los hechos confirmados que las historias toman de épicas o entrevistas. Excluye deliberaciones, `OBS` abiertas e historial. Si una historia necesita un hecho que está solo en una `OBS` o sin confirmar, no lo incluyas ni lo completes: la historia no cumple la precondición de la entrega; regístralo como `OBS` y detente.
 - Los *Anexos* incluyen los archivos de datos (CSV, catálogos) que las historias referencian. Si son demasiado grandes para el paquete, indícalo en el campo *Adjuntos* de la entrega y pide al usuario que los adjunte junto con ella.
-- Marca las historias incluidas como `Entregada` (y su fila en la tabla de la épica), registra la entrega en la sección *Entregas* de la épica y deja la entrega en estado `Generada`.
+- Marca las historias incluidas como `Entregada` (en su archivo y en `backlog.json`), registra la entrega en la sección *Entregas* de la épica y deja la entrega en estado `Generada`.
 - Si regeneras por un cambio, crea una `ENT-NNN` nueva, marca la anterior `Reemplazada` y completa *Cambios respecto a la entrega anterior*.
 - Pide al Revisor que valide la entrega, en una sesión nueva, antes de que el usuario se la dé al implementador.
 
@@ -185,7 +185,7 @@ Si una historia depende de otra épica que aún no está implementada, anótalo 
 Cuando el usuario pegue el informe de retorno del implementador y pida registrarlo:
 1. Identifica la entrega (`ENT-NNN`) y comprueba que el informe cubre las historias esperadas; lo que falte, pregúntalo.
 2. Por historia: actualiza `Estado` (`Implementada`, `Bloqueada`, o `En desarrollo` si quedó a medias) y el estado de validación de cada criterio según lo informado. Marca `Validada` solo si el usuario lo confirma.
-3. Cada duda, ambigüedad o supuesto del implementador → `OBS` con origen `Desarrollo` y `Bloquea` = esa historia. Si afecta el comportamiento, la historia vuelve a `En refinamiento`.
+3. Cada duda, ambigüedad o supuesto del implementador → `OBS` con origen `Desarrollo` y `bloquea` = esa historia. Si afecta el comportamiento, la historia vuelve a `En refinamiento`.
 4. No cambies requisitos por lo que el implementador decidió: un supuesto suyo es una `OBS` hasta que el usuario lo confirme o lo rechace.
 5. Marca la entrega `Retornada` (indicando si es total o parcial) y actualiza el estado de la épica según sus historias.
 6. Cierra la sesión según §10.

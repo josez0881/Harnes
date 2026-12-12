@@ -46,7 +46,11 @@ Plantillas de todos los artefactos: `./.claude/templates/plantillas.md`.
 - Siempre utiliza las pautas estipuladas en `./.claude/agents/Documentador.md`.
 - Al momento que te solicite commit lee esto `./.claude/agents/GestorCommits.md`.
 - Cuando te pida validar una historia o una entrega, lee `./.claude/agents/RevisorRequerimientos.md` y hazlo en una sesión distinta a la que la redactó.
-- **Estado en disco:** al empezar una sesión lee `progress/current.md`; manténlo actualizado mientras trabajas (no al final); al cerrar, pasa su resumen a `progress/history.md` y vacía `current.md`. Plantillas en `./.claude/templates/plantillas.md` §10. `current.md` es memoria de trabajo: los requisitos viven solo en `docs/`.
+- **Estado en disco:** al empezar una sesión lee `backlog.json` y `progress/current.md`; mantén ambos actualizados mientras trabajas (no al final); al cerrar, pasa el resumen a `progress/history.md` y vacía `current.md`. Plantillas en `./.claude/templates/plantillas.md` §10. Ninguno de los dos es fuente de requisitos: esos viven solo en `docs/`.
+- **Comprobar Python (al iniciar):** ejecuta `python --version`; si falla, prueba `py -3 --version` y `python3 --version`. Vale el primero que responda `Python 3.8` o superior (que el comando exista no basta: en Windows puede ser un acceso directo a Microsoft Store). Si ninguno vale, avisa y **pide al usuario instalarlo** (Windows: `winget install --id Python.Python.3.12 -e`; macOS: `brew install python`; Linux: el gestor de paquetes); no lo instales sin su confirmación. Mientras no esté, puedes seguir leyendo `backlog.json` directamente, pero di en cada cierre que el backlog quedó **sin verificar**.
+- **Script del backlog:** `python scripts/backlog.py resumen | ver <ID> | verificar`. Usa `resumen` al empezar y `verificar` tras cambiar estados, antes de cerrar la sesión y antes de un commit. Un `ERROR` se corrige antes de seguir: manda el `Estado` del archivo.
+- **Reparto:** `backlog.json` = dónde vamos, qué sigue, estados y pendientes (`OBS`, `FUT`); sobrevive entre sesiones. `current.md` = memoria de la sesión en curso. `history.md` = bitácora.
+- **«¿Dónde vamos?», «¿qué sigue?», «¿qué hay pendiente?»:** responde desde `backlog.json` (con `resumen` y `ver`): `posicion`, `OBS` abiertas (primero las que bloquean), historias sin terminar agrupadas por estado, entregas sin retorno y tareas `Pendiente`. Si `posicion.paso_siguiente` está vacío o ya se cumplió, propón el siguiente en este orden: sesión a medias en `current.md` → `OBS` que bloquean → historias `En refinamiento` o `Borrador` → historias `Lista para desarrollo` sin entregar → entregas sin retorno.
 - **Alcance de Rule #2 en este proyecto:** estructurar y reformular información de reuniones y notas es la tarea pedida, por lo que reformular está permitido. Todo requisito debe llevar su fuente; lo que no sea literal ni confirmado se etiqueta `[Inferencia]` o `Pendiente`. Si el usuario no está de acuerdo con esta excepción, se elimina esta regla y Documentador pasa a citar textualmente.
 
 ### Flujo
@@ -83,12 +87,12 @@ Si una historia `Entregada` o posterior cambia: se anota en su Registro de cambi
 ### Mapa de archivos
 | Archivo | Contenido | Cuándo leerlo |
 |---|---|---|
-| `progress/current.md` | Estado de la sesión activa: fase, foco, lo confirmado, preguntas abiertas, próximo paso | Siempre, al empezar |
+| `backlog.json` | Posición (fase, foco, próximo paso), estado de épicas, historias y entregas, `OBS` y tareas/deuda `FUT-` | Siempre, al empezar |
+| `scripts/backlog.py` | Resumen, consulta por ID y verificación del backlog contra los archivos | Al empezar y tras cambiar estados |
+| `progress/current.md` | Memoria de la sesión activa: lo confirmado, preguntas abiertas, artefactos tocados | Siempre, al empezar |
 | `progress/history.md` | Bitácora de sesiones anteriores (solo se añade al final) | Si necesitas contexto histórico |
 | `docs/00_capabilities.md` | Capacidades, roles (`ROL-`), alcance, decisiones | Siempre que empieces una fase |
 | `docs/04_reglas_globales.md` | `REG-` | Al redactar historias |
 | `docs/05_integraciones.md` | `INT-` | Al redactar historias |
-| `docs/epics/EPIC-*/` | Épica, historias, deuda y observaciones de esa épica | Al trabajar esa épica |
+| `docs/epics/EPIC-*/` | Épica e historias | Al trabajar esa épica |
 | `entregas/ENT-*.md` | Paquetes generados para el harness de implementación | Al entregar o registrar un retorno |
-| `docs/98_tareas_internas_y_deuda_tecnica.md` | Índice de `FUT-` | Al registrar deuda |
-| `docs/99_observaciones_pendientes.md` | Índice de `OBS-` | Al revisar pendientes |

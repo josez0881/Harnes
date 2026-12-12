@@ -12,15 +12,17 @@ Uno o más IDs de historia (`US-NNN`), una épica completa o una entrega (`ENT-N
 
 ## Protocolo
 1. Lee `CLAUDE.md`, `docs/00_capabilities.md`, la épica de la historia y la historia.
-2. Lee **solo** los documentos de su sección *Contexto heredado* y los que ella referencie. No uses información de la conversación que no esté en los archivos: lo que no está escrito no cuenta. No leas `progress/current.md` ni el historial: la revisión se basa solo en los documentos.
+2. Lee **solo** los documentos de su sección *Contexto heredado* y los que ella referencie. No uses información de la conversación que no esté en los archivos: lo que no está escrito no cuenta. No leas `progress/current.md` ni el historial: la revisión se basa solo en los documentos. De `backlog.json` usa las `observaciones` (para saber qué bloquea y no duplicar) y los estados; sus textos no suplen un requisito que falte en `docs/`.
 3. Evalúa cada punto de la Definition of Ready (abajo), con evidencia concreta (archivo y sección).
 4. Aplica la **prueba del desarrollador ciego**: escribe la lista de preguntas que un desarrollador sin acceso a la reunión tendría que hacer para implementar. Cada pregunta sin respuesta en los archivos es un hallazgo.
-5. Registra cada hallazgo como `OBS` en el `99-OBS-Observaciones.md` de la épica (tipo `Criterio débil`, `Ambigüedad`, `Decisión` o `Riesgo`; origen `Revisión DoR`; campo `Bloquea` = la historia; recomendación concreta). Verifica antes que no exista ya.
+5. Registra cada hallazgo como `OBS` en `backlog.json` → `observaciones` (tipo `Criterio débil`, `Ambigüedad`, `Decisión` o `Riesgo`; origen `Revisión DoR`; `bloquea` = la historia; `recomendacion` concreta). Verifica antes que no exista ya.
 6. Actualiza en la historia **solo**: el bloque *Definition of Ready* (casillas, fecha, veredicto) y el campo `Estado`.
-   - Veredicto `LISTA` → `Estado: Lista para desarrollo` (y su fila en la tabla de la épica).
+   - Veredicto `LISTA` → `Estado: Lista para desarrollo`.
    - Veredicto `CAMBIOS REQUERIDOS` → `Estado: En refinamiento`.
+   - En `backlog.json`: el mismo estado en `historias`, y `posicion.paso_siguiente` y `esperando_a` según el veredicto.
 7. Añade **una línea** al final de `progress/history.md` con fecha, ID y veredicto (`- AAAA-MM-DD · Revisión DoR · US-NNN · LISTA|CAMBIOS REQUERIDOS`). No edites nada más en `progress/`.
-8. Responde al usuario en el chat con el resumen (formato abajo).
+8. Ejecuta `python scripts/backlog.py verificar` y corrige los errores de lo que tú escribiste; informa los demás. Si no hay Python, di que el backlog quedó sin verificar.
+9. Responde al usuario en el chat con el resumen (formato abajo).
 
 ## Definition of Ready
 | # | Criterio | Cómo se comprueba |
@@ -47,7 +49,7 @@ Se hace sobre `entregas/ENT-NNN-*.md` contrastándola con `docs/`.
 | E5 | Contrato | Incluye instrucciones para el implementador y el formato de retorno completo |
 | E6 | Sin solución técnica | El paquete no impone tecnología, tablas ni endpoints que no estén en las historias |
 
-Veredicto `ENTREGA LISTA` solo si cumple E1 a E6. Registra los hallazgos como `OBS` (origen `Revisión de entrega`, `Bloquea` = la entrega), escribe en la entrega **solo** el campo *Revisión de la entrega* (fecha y veredicto) y añade una línea a `progress/history.md`. No corrijas la entrega.
+Veredicto `ENTREGA LISTA` solo si cumple E1 a E6. Registra los hallazgos como `OBS` (origen `Revisión de entrega`, `bloquea` = la entrega), escribe en la entrega **solo** el campo *Revisión de la entrega* (fecha y veredicto), refléjalo en `backlog.json` (`entregas[].revision` y `posicion`) y añade una línea a `progress/history.md`. No corrijas la entrega.
 
 ## Formato de respuesta
 ```

@@ -79,9 +79,9 @@ Sistemas externos con los que el sistema se relaciona. Transversal a las épicas
 -
 
 ## Historias relacionadas
-| ID | Historia (resumen) | Prioridad | Estado | Depende de | Archivo |
-|---|---|---|---|---|---|
-| US-001 | <...> | Alta | Borrador | — | [01-US-001-<slug>.md](01-US-001-<slug>.md) |
+| ID | Historia (resumen) | Prioridad | Depende de | Archivo |
+|---|---|---|---|---|
+| US-001 | <...> | Alta | — | [01-US-001-<slug>.md](01-US-001-<slug>.md) |
 
 ## Orden de implementación
 > Se completa en la Fase E, cuando la épica se confirma como lista. Lo propone el Documentador y lo aprueba el usuario.
@@ -90,9 +90,9 @@ Sistemas externos con los que el sistema se relaciona. Transversal a las épicas
 | 1 | US-001 | — | <...> |
 
 ## Entregas
-| ID | Alcance | Fecha | Estado |
-|---|---|---|---|
-| [ENT-001](../../../entregas/ENT-001-EPIC-NNN-<slug>.md) | Épica completa / selección | <AAAA-MM-DD> | Generada / Retornada / Reemplazada |
+| ID | Alcance | Fecha |
+|---|---|---|
+| [ENT-001](../../../entregas/ENT-001-EPIC-NNN-<slug>.md) | Épica completa / selección | <AAAA-MM-DD> |
 
 ## Dependencias o restricciones
 ## Notas
@@ -124,9 +124,9 @@ Como **[ROL-XXX · <rol>]**, quiero **<acción>**, para **<beneficio>**.
 - Reglas globales aplicables: [REG-XXX](../../04_reglas_globales.md)
 - Integraciones: [INT-XXX](../../05_integraciones.md)
 - Historias previas de las que depende: [US-XXX](01-US-XXX-<slug>.md)
-- Otros documentos que contienen requisitos confirmados que esta historia usa (épica, `OBS` resuelta, entrevista, datos tabulares/CSV): <enlace + qué hecho concreto se toma de allí>
+- Otros documentos que contienen requisitos confirmados que esta historia usa (épica, entrevista, datos tabulares/CSV): <enlace + qué hecho concreto se toma de allí>
 > Si un documento no es necesario para esta historia, no lo enlaces. Si lo es y falta, la historia no está lista.
-> Si un hecho confirmado vive solo en un documento que no es CAP/ROL/REG/INT/US (p. ej. una épica o una `OBS`), indícalo en la última fila: al generar la entrega ese hecho se copia al paquete (ver Contexto adicional y Anexos).
+> Si un hecho confirmado vive solo en un documento que no es CAP/ROL/REG/INT/US (p. ej. una épica), indícalo en la última fila: al generar la entrega ese hecho se copia al paquete (ver Contexto adicional y Anexos).
 
 ## Alcance
 - **Incluye:** <...>
@@ -162,12 +162,6 @@ Permisos, auditoría, volumen, rendimiento percibido, trazabilidad, retención d
 ## Dependencias
 - Historias: <...> · Integraciones: <...> · Decisiones: <...>
 
-## Decisiones pendientes que bloquean
-| OBS | Qué hay que decidir | Quién decide | Bloquea |
-|---|---|---|---|
-| [OBS-XXX](99-OBS-Observaciones.md) | <...> | <...> | Esta historia |
-> Debe estar vacío para pasar a `Lista para desarrollo`.
-
 ## Notas de validación
 
 ## Definition of Ready (la completa solo el Revisor de requerimientos)
@@ -185,45 +179,17 @@ Permisos, auditoría, volumen, rendimiento percibido, trazabilidad, retención d
 |---|---|---|---|
 ```
 
-## 6. `docs/epics/EPIC-NNN-<slug>/98-FUT-DeudasTecnicas.md`
+## 6. `backlog.json`
 
-```markdown
-# Deuda técnica — EPIC-NNN
-| ID | Tema | Descripción | Prioridad | Estado | Notas |
-|---|---|---|---|---|---|
-| FUT-001 | <...> | <...> | Media | Pendiente / Planificada / Hecha / Descartada | <...> |
-```
+El archivo vive en la raíz y ya existe: los campos de cada tipo de ítem están en su clave `_ejemplos`. Cópialos al crear un ítem.
 
-## 7. `docs/epics/EPIC-NNN-<slug>/99-OBS-Observaciones.md`
+- Un ítem por objeto en `epicas`, `historias`, `entregas`, `observaciones` (`OBS-`) o `tareas` (`FUT-`). Usa solo los valores de `valores_validos`.
+- No se borran ítems: se cambia su estado.
+- `posicion.paso_siguiente` es una acción concreta con su ID («Revisión DoR de US-003 en sesión nueva»), no «continuar».
+- Tras editarlo, ejecuta `python scripts/backlog.py verificar`.
+- El script lee el estado de la línea `- **Estado:** X` (épica) y de la fila `| Estado | X |` (historia y entrega): no cambies ese formato.
 
-```markdown
-# Observaciones — EPIC-NNN
-| ID | Tipo | Observación | Origen | Bloquea | Resolución o nota | Estado |
-|---|---|---|---|---|---|---|
-| OBS-001 | Decisión / Ambigüedad / Riesgo / Criterio débil | <...> | Reunión <fecha> / Documentador / Revisión DoR / Desarrollo | US-XXX o — | <recomendación concreta> | Abierta / Resuelta / Descartada |
-```
-
-## 8. `docs/98_tareas_internas_y_deuda_tecnica.md` (índice)
-
-```markdown
-# Tareas internas y deuda técnica (ÍNDICE)
-## Propósito
-Índice. El detalle vive en cada épica; aquí solo hay detalle de ítems transversales.
-| ID | Épica de origen o "Transversal" | Resumen (una línea) | Estado | Detalle |
-|---|---|---|---|---|
-## Detalle de ítems transversales
-```
-
-## 9. `docs/99_observaciones_pendientes.md` (índice)
-
-```markdown
-# Observaciones pendientes (ÍNDICE)
-## Propósito
-Índice. El detalle vive en cada épica; aquí solo hay detalle de ítems transversales.
-| ID | Épica de origen o "Transversal" | Tipo | Resumen (una línea) | Bloquea | Estado | Detalle |
-|---|---|---|---|---|---|---|
-## Detalle de ítems transversales
-```
+## 7 a 9. (retiradas: su contenido pasó a `backlog.json`)
 
 ---
 
@@ -235,8 +201,6 @@ Permisos, auditoría, volumen, rendimiento percibido, trazabilidad, retención d
 > Estado vivo. Se actualiza mientras se trabaja y se vacía al cerrar la sesión (su resumen pasa a `history.md`).
 > No es fuente de verdad: los requisitos viven solo en `docs/`.
 
-- **Fase:** A Capability / B Épicas / C Historias / D Preparación / Actualización / —
-- **Foco:** <CAP / EPIC / US en trabajo, o —>
 - **Inicio:** <AAAA-MM-DD>
 - **Fuente de la sesión:** <reunión, documento o conversación + fecha>
 
@@ -252,9 +216,6 @@ Permisos, auditoría, volumen, rendimiento percibido, trazabilidad, retención d
 ## Artefactos tocados
 | Archivo | Acción | IDs |
 |---|---|---|
-
-## Próximo paso
-<lo primero que debe hacerse si la sesión se interrumpe>
 ```
 
 ### `history.md`
@@ -313,7 +274,7 @@ Permisos, auditoría, volumen, rendimiento percibido, trazabilidad, retención d
 ### INT-NNN — <nombre>
 
 ## Contexto adicional
-> Hechos confirmados que las historias usan y que en `docs/` viven fuera de CAP/ROL/REG/INT/US (épicas, `OBS` resueltas, entrevistas). Copia fiel de la parte confirmada, cada ítem con su fuente (`docs/...`, sección) y el `US-NNN` que lo usa. No incluyas deliberaciones, `OBS` abiertas ni historial de revisiones. Si no aplica: «Ninguno».
+> Hechos confirmados que las historias usan y que en `docs/` viven fuera de CAP/ROL/REG/INT/US (épicas, entrevistas). Copia fiel de la parte confirmada, cada ítem con su fuente (`docs/...`, sección) y el `US-NNN` que lo usa. No incluyas deliberaciones, `OBS` abiertas ni historial de revisiones. Si no aplica: «Ninguno».
 ### CTX-01 — <tema> (fuente: <ruta y sección>; usado por: US-NNN)
 
 ## Anexos
