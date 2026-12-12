@@ -1,0 +1,17 @@
+{
+  "name": "proyecto-documentacion",
+  "private": true,
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.0.0",
+    "@docusaurus/preset-classic": "^3.0.0",
+    "@docusaurus/theme-mermaid": "^3.0.0",
+    "@mermaid-js/layout-elk": "^0.1.9",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

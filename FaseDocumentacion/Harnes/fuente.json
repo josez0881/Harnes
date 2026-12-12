@@ -1,0 +1,12 @@
+{
+  "_nota": "Configuración del proyecto fuente. La completa el coordinador con el humano en la Fase 0. Solo el coordinador la edita; ultimo_sha_documentado y ultima_generacion se actualizan en el cierre.",
+  "sistema": "[POR CONFIGURAR: nombre del sistema tal como debe aparecer en la documentación]",
+  "proyecto_fuente": "../proyectoEnDesarrollo",
+  "rama_fuente": "[POR CONFIGURAR: rama que se documenta, p. ej. develop o main]",
+  "entregas": "entregas",
+  "backlog": "backlog.json",
+  "progress": "progress",
+  "architecture_base": "docs/architecture-base.md",
+  "ultimo_sha_documentado": null,
+  "ultima_generacion": null
+}

@@ -2,8 +2,6 @@
 > Estado vivo. Se actualiza mientras se trabaja y se vacía al cerrar la sesión (su resumen pasa a `history.md`).
 > No es fuente de verdad: los requisitos viven solo en `docs/`.
 
-- **Fase:** —
-- **Foco:** —
 - **Inicio:** —
 - **Fuente de la sesión:** —
 
@@ -18,6 +16,3 @@
 ## Artefactos tocados
 | Archivo | Acción | IDs |
 |---|---|---|
-
-## Próximo paso
-—
