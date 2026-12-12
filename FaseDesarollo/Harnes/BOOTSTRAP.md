@@ -9,7 +9,7 @@
 
 1. Descomprime el zip en la raíz del repositorio.
    - Si el repo **ya tiene** `CLAUDE.md`, `.claude/`, `docs/` u otros archivos con esos nombres, descomprime en una carpeta `_harness_base/` en la raíz: el modelo hará una fusión (§7) en vez de sobrescribir.
-   - Antes de abrir Claude Code, cámbiate a una rama de trabajo (p. ej. `git switch -c chore/harness`): el hook de `.claude/settings.json` bloquea las escrituras en `develop` y `main` hasta que el bootstrap ajuste las ramas de integración del proyecto. El hook requiere `python3`.
+   - Antes de abrir Claude Code, cámbiate a una rama de trabajo (p. ej. `git switch -c chore/harness`): el hook de `.claude/settings.json` bloquea las escrituras en `develop` y `main` hasta que el bootstrap ajuste las ramas de integración del proyecto. El hook requiere Python y `settings.json` lo llama con `python`. Antes de abrir Claude Code, comprueba que `python --version` responda Python 3; en equipos donde solo exista `python3` (algunos macOS y Linux), cambia el comando en `.claude/settings.json`. Si el comando no arranca, el hook no bloquea nada.
 2. Abre Claude Code en la raíz y escribe: «Ejecuta BOOTSTRAP.md».
 3. Responde las preguntas bloqueantes (máximo 3 por ronda, de una línea, con opciones). La más importante es la de **levantar el proyecto**: el modelo te mostrará los comandos y a qué base de datos apuntan, y tú decides si los ejecuta, los ejecutas tú o se omite.
 4. El bootstrap termina con un commit `chore(harness): … [IA change]` (regla general de `CLAUDE.md`). Revisa lo adaptado con `git show`; si no estás conforme, deshaz el commit con `git reset --soft HEAD~1` y pídele ajustes. Nunca hace push.
@@ -143,7 +143,7 @@ Reglas: usa rutas y comandos **reales** del proyecto. Cada regla en `docs/` llev
 | Archivo | Qué completar |
 |---|---|
 | `CLAUDE.md` | *Rutas protegidas* (patrones reales de código y tests); ramas de integración, rama base y plataforma de integración (regla 10); uso de tags (regla 11, o `No aplica`); sección *Pruebas de navegador* (o `No aplica`); fila de documentación del proyecto en el mapa. El estado se cambia al final (§5). |
-| `.claude/hooks/proteger-ramas.py` | `RAMAS_PROTEGIDAS` con las mismas ramas de integración de la regla 10. Si no hay `python3` en la máquina, regístralo como brecha y pregunta al humano; no reescribas el hook en otro lenguaje sin su aprobación. |
+| `.claude/hooks/proteger-ramas.py` | `RAMAS_PROTEGIDAS` con las mismas ramas de integración de la regla 10. Comprueba que el comando de `.claude/settings.json` (`python`) responda Python 3 en la máquina; si solo existe `python3`, cambia ese comando. Si no hay Python, regístralo como brecha y pregunta al humano; no reescribas el hook en otro lenguaje sin su aprobación. |
 | `docs/architecture-base.md` | Se completa en la Fase 1 siguiendo `docs/DescribeProject.md`. Todos los marcadores, con evidencia. |
 | `docs/DescribeProject.md`, `docs/architecture.md` | **No se tocan** (documentos del humano, intactos). |
 | `docs/conventions.md` | Lo **observado** en el código existente: estilo, nombres, estructura, organización de tests, errores, comentarios y commits, citando la configuración que lo respalda. Las reglas para código nuevo son las de `docs/architecture.md`. |

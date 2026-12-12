@@ -14,7 +14,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger-ramas.py\"",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/proteger-ramas.py\"",
             "timeout": 10
           }
         ]
