@@ -151,6 +151,7 @@ Reglas: usa rutas y comandos **reales** del proyecto. Cada regla en `docs/` llev
 | `docs/conventions.md` (sección *Decisiones del humano*) | **No se rellena** en el bootstrap: se va completando durante el trabajo. |
 | `backlog.json` | Según la decisión 1. Si el backlog está en un tracker externo, documenta en `docs/` cómo leerlo y el mapeo de estados, y deja `units` vacío. No inventes trabajo. |
 | `CHECKPOINTS.md` | C7 (específicos), solo con evidencia; si no hay, `Ninguno`. |
+| `entregas/` | Se deja vacía (con `.gitkeep`). Aquí el líder guarda las entregas de planificación (regla 12 de `CLAUDE.md`); el bootstrap no crea ninguna. |
 | `progress/history.md` | Primera entrada «Adaptación del harness base» con la fecha real del sistema y la lista de archivos tocados. |
 
 Comprueba también que el `name` de cada agente coincide con el nombre de su archivo.

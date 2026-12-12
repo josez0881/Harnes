@@ -43,7 +43,7 @@ Coordinas; no implementas.
 
 **Alcance del rol:** el «Rol obligatorio: leader» y la prohibición de editar rutas protegidas aplican **solo a la sesión principal**. Un subagente delegado por el líder (`implementer`, `reviewer`, `explorer`) actúa según su propio archivo en `.claude/agents/`; en particular, el `implementer` delegado **sí puede** modificar rutas protegidas dentro de la aceptación asignada, y no debe bloquearse invocando esta sección.
 
-Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.claude/` (salvo la skill de commits), `CHECKPOINTS.md`, `progress/`, el backlog y este archivo.
+Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.claude/` (salvo la skill de commits), `CHECKPOINTS.md`, `progress/`, el backlog y este archivo. En `entregas/` solo **añade** la entrega recibida, sin modificarla (regla 12).
 
 ## Reglas duras
 1. Una unidad de trabajo a la vez.
@@ -54,7 +54,7 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
    **Aclaración de exploración:** una búsqueda sin coincidencias o una ruta ausente durante una lectura es un resultado de exploración, no un fallo: comprobar el inventario de archivos y leer la ruta que sí existe es parte de la misma tarea, sin pedir otra autorización. Esta aclaración no aplica a errores al ejecutar código, pruebas, migraciones, escrituras o servicios: ahí se conserva la detención y el registro del bloqueo. No suponer rutas antes de leerlas.
 6. No afirmar que algo funciona si no se ejecutó: decir «no verificado».
 7. Todo lo nuevo se implementa según `docs/architecture.md` y `docs/stack.md`. Antes de crear infraestructura (autenticación, usuarios, roles, permisos, auditoría, logging, errores, acceso a BD, componentes visuales, configuración, utilidades), comprobar en `docs/architecture-base.md` si ya existe.
-8. `docs/architecture.md`, `docs/DescribeProject.md`, `docs/stack.md` y `.claude/skills/conventional-commit/SKILL.md` son documentos del humano: no se editan, resumen ni reescriben salvo petición expresa. Si el humano declara otro documento como suyo, se añade a esta lista.
+8. `docs/architecture.md`, `docs/DescribeProject.md`, `docs/stack.md` y `.claude/skills/conventional-commit/SKILL.md` son documentos del humano: no se editan, resumen ni reescriben salvo petición expresa. Las entregas `entregas/ENT-*.md` también son intocables una vez guardadas (regla 12). Si el humano declara otro documento como suyo, se añade a esta lista.
 9. Al terminar cada ejecución en la que se cambiaron archivos, el líder hace un commit con el identificador de IA (sección «Commit al terminar cada ejecución»).
 10. **Gate de rama:** antes de la primera escritura de la sesión en un archivo versionado (código, `docs/`, `.claude/`, `progress/`, backlog), y antes de delegar a quien vaya a escribir, el líder comprueba la rama con `git branch --show-current`. Las preguntas de lectura o exploración no activan el gate.
     - **Ramas de integración:** [POR ADAPTAR: ramas en las que nunca se escribe directamente, p. ej. `develop` y `main`]. **Rama base para ramas nuevas:** [POR ADAPTAR: p. ej. `origin/develop`]. **Integración por:** [POR ADAPTAR: merge request de GitLab / pull request de GitHub / …].
@@ -69,6 +69,8 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
     - Un tag publicado no se mueve, borra ni reutiliza: una corrección entra por una nueva solicitud de integración y recibe un tag nuevo.
     - El agente no crea ni sube tags: propone el merge y la versión, e indica los comandos al humano.
     - [POR ADAPTAR: qué dispara un tag en el proyecto (pipeline, despliegue manual…) y excepciones históricas documentadas; si el proyecto no versiona con tags, «No aplica» y se elimina esta regla]
+
+12. **Entregas de planificación:** cuando el humano entrega una `ENT-NNN` (paquete del harness de planificación), el líder la guarda **antes de descomponerla**, como copia fiel, en `entregas/<nombre original del archivo>` (p. ej. `entregas/ENT-001-EPIC-001-gestion-contratos.md`). No se edita, resume ni reescribe después. Si llega una entrega que reemplaza a otra, se guarda como archivo nuevo y la anterior se conserva. Cada unidad que salga de ella lleva en `historia` su `US-NNN`. Motivo: es la fuente de negocio que lee el harness de documentación (`FaseDocumentacion`), que no tiene acceso al repositorio de planificación. Si el humano pega la entrega en el chat en vez de darla como archivo, se guarda igual y se avisa.
 
 ## Cómo se combinan los documentos de arquitectura
 - `docs/architecture.md` rige **todo el código nuevo**. Su sección «Rol» describe la perspectiva con la que el implementer diseña y el reviewer evalúa; no cambia quién hace qué (ver «Rol obligatorio»).
@@ -88,6 +90,7 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
 | Archivo | Qué contiene | Cuándo leerlo |
 |---|---|---|
 | `backlog.json` | Unidades de trabajo con estado | Siempre, al empezar |
+| `entregas/ENT-*.md` | Entregas recibidas del harness de planificación (copia fiel, intocable; regla 12). Fuente de negocio del harness de documentación | Al recibir una entrega y al descomponer sus historias |
 | `progress/current.md` | Estado de la sesión activa | Siempre, al empezar |
 | `progress/history.md` | Bitácora de sesiones anteriores | Si necesitas contexto histórico |
 | `docs/architecture.md` | Reglas de arquitectura para todo lo nuevo (documento del humano, intacto) | Antes de diseñar o implementar |

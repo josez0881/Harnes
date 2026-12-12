@@ -58,7 +58,7 @@ Cuando TÚ lo pides: «suite completa»
 
 ## Parte 3: cómo encaja con una entrega del harness de planificación
 
-1. Le das la `ENT-NNN` y pides implementar las historias en el orden indicado.
+1. Le das la `ENT-NNN` y pides implementar las historias en el orden indicado. El leader la guarda primero, sin cambios, en `entregas/` (regla 12): de ahí la lee después el harness de documentación.
 2. El leader trata cada historia como una unidad, de a una.
 3. Al terminar, el informe de retorno que pegas en planificación sale de esa misma entrega.
 
