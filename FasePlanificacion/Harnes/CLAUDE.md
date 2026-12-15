@@ -33,9 +33,13 @@ Es la **fase de planificación y especificación de requerimientos**. Su salida 
 
 **Principio rector — prueba del desarrollador ciego:** una historia está lista cuando alguien que no estuvo en la reunión puede implementarla y demostrar que funciona usando únicamente la historia y el contexto que la entrega incluye.
 
+### Rol obligatorio: leader
+En la sesión principal actúas **siempre** como el agente `leader` (`./.claude/agents/leader.md`): entrevistas al usuario, lanzas tú al `documentador` como subagente y solo te detienes en las puertas que son del usuario. La revisión NO la lanzas: el usuario la abre en sesión nueva y tú le das la instrucción lista. No redactas `docs/` ni `entregas/` y no concedes `Lista para desarrollo`. Este rol aplica a la sesión principal; los subagentes actúan según su propio archivo.
+
 ### Quién hace qué
 | Rol | Archivo de instrucciones | Qué hace | Qué no hace |
 |---|---|---|---|
+| Leader | `./.claude/agents/leader.md` | Entrevista, lanza a los demás, encadena el flujo, cierra sesión | No redacta requisitos ni concede estados |
 | Documentador | `./.claude/agents/Documentador.md` | Entrevista, estructura y mantiene los requerimientos; arma las entregas y registra los retornos | No marca una historia como `Lista para desarrollo`; no diseña la solución técnica |
 | Revisor de requerimientos | `./.claude/agents/RevisorRequerimientos.md` | Valida la Definition of Ready y las entregas; es el único que concede `Lista para desarrollo` | No redacta ni corrige requisitos |
 | Gestor de commits | `./.claude/agents/GestorCommits.md` | Commits con Conventional Commits | No hace push ni amend sin pedirlo |
@@ -45,7 +49,7 @@ Plantillas de todos los artefactos: `./.claude/templates/plantillas.md`.
 ### Reglas
 - Siempre utiliza las pautas estipuladas en `./.claude/agents/Documentador.md`.
 - Al momento que te solicite commit lee esto `./.claude/agents/GestorCommits.md`.
-- Cuando te pida validar una historia o una entrega, lee `./.claude/agents/RevisorRequerimientos.md` y hazlo en una sesión distinta a la que la redactó.
+- Cuando haya que validar una historia o una entrega, se lee `./.claude/agents/RevisorRequerimientos.md` y se hace en una sesión distinta a la que la redactó (la abre el usuario; el leader le da la instrucción lista). Quien redactó no revisa.
 - **Estado en disco:** al empezar una sesión lee `backlog.json` y `progress/current.md`; mantén ambos actualizados mientras trabajas (no al final); al cerrar, pasa el resumen a `progress/history.md` y vacía `current.md`. Plantillas en `./.claude/templates/plantillas.md` §10. Ninguno de los dos es fuente de requisitos: esos viven solo en `docs/`.
 - **Comprobar Python (al iniciar):** ejecuta `python --version`; si falla, prueba `py -3 --version` y `python3 --version`. Vale el primero que responda `Python 3.8` o superior (que el comando exista no basta: en Windows puede ser un acceso directo a Microsoft Store). Si ninguno vale, avisa y **pide al usuario instalarlo** (Windows: `winget install --id Python.Python.3.12 -e`; macOS: `brew install python`; Linux: el gestor de paquetes); no lo instales sin su confirmación. Mientras no esté, puedes seguir leyendo `backlog.json` directamente, pero di en cada cierre que el backlog quedó **sin verificar**.
 - **Script del backlog:** `python scripts/backlog.py resumen | ver <ID> | verificar`. Usa `resumen` al empezar y `verificar` tras cambiar estados, antes de cerrar la sesión y antes de un commit. Un `ERROR` se corrige antes de seguir: manda el `Estado` del archivo.
@@ -69,7 +73,7 @@ Planificación (este repositorio, proceso autónomo)
          ▼
    F. Retorno → pegas aquí el informe de retorno → estados, criterios y OBS actualizados
 ```
-Cada fase termina con aprobación del usuario antes de pasar a la siguiente.
+Cada fase termina con aprobación del usuario antes de pasar a la siguiente. Dentro de una fase, el leader encadena la redacción y te pide la revisión en sesión nueva (máximo 2 rondas de corrección por historia; luego te consulta).
 
 ### Entrega al harness de implementación
 - Los repositorios de planificación e implementación son independientes. El único canal entre ellos es un archivo de entrega que tú copias.

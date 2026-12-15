@@ -2,6 +2,8 @@
 
 ## Vista general
 
+La sesión principal actúa como **leader**: te entrevista y lanza al Documentador como subagente. La revisión sigue en sesión nueva que abres tú (por independencia); el leader te da la instrucción lista para pegar. Máximo 2 rondas de corrección por historia antes de consultarte.
+
 ```
 CADA SESIÓN (Documentador)
 ├── Arranque: lee backlog.json + progress/current.md → te dice dónde vas y qué sigue
@@ -70,6 +72,7 @@ Requiere Python 3.8 o superior. El harness lo comprueba al iniciar y, si falta, 
 - Confirmar que la épica está lista.
 - Aprobar el orden de implementación.
 - Abrir la sesión nueva para las revisiones.
+- Responder las preguntas de la entrevista (un subagente no puede preguntarte; las hace el leader).
 - Copiar la entrega y pegar el retorno.
 - Confirmar `Validada`.
 - Confirmar cada commit.
