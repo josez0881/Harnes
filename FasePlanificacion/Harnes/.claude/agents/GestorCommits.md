@@ -104,6 +104,7 @@ Este repositorio contiene documentación, así que casi todos los commits serán
 - **Cuerpo**: cuando cambie un requisito de una historia que ya estaba en `En desarrollo` o posterior, indica el motivo del cambio.
 - **`backlog.json`**: va en el mismo commit que el cambio que refleja, para que el historial no muestre un estado que no corresponde. Si solo cambió `posicion`, va en el commit de cierre de sesión. Antes de un commit que toque `docs/`, `entregas/` o `backlog.json`, ejecuta `python scripts/backlog.py verificar`; con errores, muéstralos y no hagas commit salvo que el usuario lo pida.
 - **`progress/`**: el cierre de sesión (entrada nueva en `history.md` y `current.md` vaciado) va en un commit propio `chore(progress): cierre de sesión <AAAA-MM-DD>`. No hagas commit de un `current.md` con una sesión a medias salvo que el usuario lo pida.
+- **`aprendizajes.md`**: `docs(aprendizajes): ...`; puede ir en el commit de cierre de sesión. **Comandos propios** (`.claude/skills/`): commit propio `chore(comandos): añade /<nombre>`.
 - **Entregas**: un commit por entrega generada o reemplazada (`docs(ENT-001): ...`).
 - **Staging**: prefiere añadir los archivos concretos de la unidad lógica en lugar de `git add -A`.
 

@@ -56,6 +56,12 @@ Cuando TÚ lo pides: «suite completa»
 - No hace `merge` ni `rebase` sobre ellas: deja la rama lista para el MR/PR.
 - No crea ni mueve tags: propone la versión y te da los comandos.
 
+**Aprendizajes y comandos (v5)**
+- `aprendizajes.md` guarda cada error con su causa y la regla para no repetirlo. Un hook (`.claude/hooks/aprendizajes.py`) anota los fallos de herramientas y muestra las reglas al iniciar; el leader registra además los rechazos del reviewer y tus correcciones.
+- Si un error se repite, el leader te propone un control más fuerte que una regla escrita.
+- Si pides lo mismo más de una vez en el día, te propone guardarlo como comando (`/<nombre>`). Solo lo crea si confirmas.
+- El hook guarda tus peticiones del día, recortadas, en `progress/.registro-dia.jsonl`: es local y no se versiona. Oculta contraseñas y tokens evidentes, no todos.
+
 ## Parte 3: cómo encaja con una entrega del harness de planificación
 
 1. Le das la `ENT-NNN` y pides implementar las historias en el orden indicado. El leader la guarda primero, sin cambios, en `entregas/` (regla 12): de ahí la lee después el harness de documentación.
@@ -70,10 +76,11 @@ Cuando TÚ lo pides: «suite completa»
 - Pedir la suite completa cuando la quieras (la dirigida es automática).
 - Abrir el MR/PR y crear los tags.
 - Confirmar el primer comando que toque estado.
+- Aceptar o rechazar cada comando propio que te proponga.
 
 ## Críticas
 
 1. **El bucle `CHANGES_REQUESTED` no está definido.** Lo verifiqué leyendo el archivo: el reviewer devuelve ese veredicto, pero no hay un máximo de rondas ni dice qué hace el leader después. [Inferencia] Sin ese límite, el comportamiento queda a criterio del modelo y puede iterar de más o parar sin avisar. Conviene añadir un máximo de 2 rondas y luego `blocked`.
 2. **El enlace con la entrega es parcial.** Desde la v4 el backlog tiene el campo `historia` (la `US-NNN`) y su `_historia` indica que los `CA-NN` van en `acceptance[]`, pero el harness sigue sin generar el informe de retorno a planificación. [Inferencia] Es el punto con más riesgo de improvisación.
-3. **Solo un hook.** Desde la v4 el hook de ramas bloquea Edit/Write en las ramas de integración, pero no cubre escrituras ni commits hechos por Bash, y el resto de barreras (aislamiento, verificación) siguen siendo instrucciones. La confirmación humana antes del primer comando que toque estado es la protección real.
+3. **Solo dos hooks, y uno solo registra.** El de aprendizajes anota y recuerda, pero no impide repetir un error. Desde la v4 el hook de ramas bloquea Edit/Write en las ramas de integración, pero no cubre escrituras ni commits hechos por Bash, y el resto de barreras (aislamiento, verificación) siguen siendo instrucciones. La confirmación humana antes del primer comando que toque estado es la protección real.
 4. ~~`done` sin ejecutar pruebas es posible.~~ Resuelto en la v4: la verificación dirigida es obligatoria tras implementar y `done` exige verificación en verde.

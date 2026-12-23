@@ -216,6 +216,10 @@ El archivo vive en la raíz y ya existe: los campos de cada tipo de ítem están
 ## Artefactos tocados
 | Archivo | Acción | IDs |
 |---|---|---|
+
+## Aprendizajes propuestos
+| Qué falló | Causa | Regla para no repetirlo |
+|---|---|---|
 ```
 
 ### `history.md`

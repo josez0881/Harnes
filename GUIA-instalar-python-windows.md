@@ -1,8 +1,8 @@
 # Instalar Python en Windows para los harness
 
-Lo necesitan el script del backlog (planificación, `scripts/backlog.py`) y el hook de protección de ramas (desarrollo, `.claude/hooks/proteger-ramas.py`). Sirve Python 3.8 o superior.
+Lo necesitan el script del backlog (planificación, `scripts/backlog.py`), el hook de protección de ramas (desarrollo, `.claude/hooks/proteger-ramas.py`) y el hook de aprendizajes (ambos, `.claude/hooks/aprendizajes.py`). Sirve Python 3.8 o superior.
 
-**Sin Python, el hook no bloquea nada** y el backlog queda sin verificar.
+**Sin Python, el hook de ramas no bloquea nada**, los fallos no se registran solos y el backlog queda sin verificar.
 
 ## 1. Comprobar si ya funciona
 
@@ -56,5 +56,5 @@ python scripts/backlog.py verificar
 
 ## Notas
 
-- En macOS o Linux, si solo existe `python3`, cambia el comando del hook en `.claude/settings.json`.
+- En macOS o Linux, si solo existe `python3`, cambia el comando de los hooks en `.claude/settings.json`.
 - Con Python de Laragon, al cambiar de versión cambia la carpeta y hay que actualizar el PATH.
