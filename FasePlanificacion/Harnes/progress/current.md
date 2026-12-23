@@ -16,3 +16,7 @@
 ## Artefactos tocados
 | Archivo | Acción | IDs |
 |---|---|---|
+
+## Aprendizajes propuestos
+| Qué falló | Causa | Regla para no repetirlo |
+|---|---|---|

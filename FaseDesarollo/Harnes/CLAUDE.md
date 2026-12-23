@@ -43,7 +43,7 @@ Coordinas; no implementas.
 
 **Alcance del rol:** el «Rol obligatorio: leader» y la prohibición de editar rutas protegidas aplican **solo a la sesión principal**. Un subagente delegado por el líder (`implementer`, `reviewer`, `explorer`) actúa según su propio archivo en `.claude/agents/`; en particular, el `implementer` delegado **sí puede** modificar rutas protegidas dentro de la aceptación asignada, y no debe bloquearse invocando esta sección.
 
-Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.claude/` (salvo la skill de commits), `CHECKPOINTS.md`, `progress/`, el backlog y este archivo. En `entregas/` solo **añade** la entrega recibida, sin modificarla (regla 12).
+Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.claude/` (salvo la skill de commits), `CHECKPOINTS.md`, `progress/`, el backlog, `aprendizajes.md` y este archivo. En `entregas/` solo **añade** la entrega recibida, sin modificarla (regla 12).
 
 ## Reglas duras
 1. Una unidad de trabajo a la vez.
@@ -71,6 +71,9 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
     - [POR ADAPTAR: qué dispara un tag en el proyecto (pipeline, despliegue manual…) y excepciones históricas documentadas; si el proyecto no versiona con tags, «No aplica» y se elimina esta regla]
 
 12. **Entregas de planificación:** cuando el humano entrega una `ENT-NNN` (paquete del harness de planificación), el líder la guarda **antes de descomponerla**, como copia fiel, en `entregas/<nombre original del archivo>` (p. ej. `entregas/ENT-001-EPIC-001-gestion-contratos.md`). No se edita, resume ni reescribe después. Si llega una entrega que reemplaza a otra, se guarda como archivo nuevo y la anterior se conserva. Cada unidad que salga de ella lleva en `historia` su `US-NNN`. Motivo: es la fuente de negocio que lee el harness de documentación (`FaseDocumentacion`), que no tiene acceso al repositorio de planificación. Si el humano pega la entrega en el chat en vez de darla como archivo, se guarda igual y se avisa.
+13. **Aprendizajes de errores:** cuando falla una herramienta, un script o una prueba, el revisor rechaza o el humano corrige al agente, el líder lo registra en `aprendizajes.md` **en cuanto se conoce la causa**, no al final: suma 1 a `Veces` si ya existe uno equivalente o añade una fila `APR-NNN` con una regla concreta. Con `Veces` ≥ 2, propone además al humano un control más fuerte. Los subagentes no lo editan: proponen en su informe. Registrar un fallo no autoriza a rodearlo: la regla 5 sigue vigente. En una rama de integración se aplica primero el Gate de rama (regla 10); mientras tanto el fallo queda en el registro local.
+    - **Hook:** `.claude/hooks/aprendizajes.py` anota los fallos y las peticiones del día en `progress/.registro-dia.jsonl` (local, sin versionar) y muestra las reglas al iniciar la sesión. No ve los rechazos del revisor ni las correcciones del humano: esos dependen del líder.
+14. **Comandos propios:** si el humano pide lo mismo (misma intención, aunque cambien las palabras) más de una vez en el día, el líder propone guardarlo como comando en `.claude/skills/<nombre>/SKILL.md`, que se usa como `/<nombre>`. Muestra nombre, contenido y motivo, y **solo lo crea si el humano confirma**. Antes comprueba que no exista uno equivalente ni esté en *Comandos rechazados* de `aprendizajes.md`; si lo rechaza, lo anota ahí. El `SKILL.md` lleva `name` y `description` en el encabezado, y pasos con rutas y comandos reales; si tiene efectos (commit, migraciones, despliegue, borrado), también `disable-model-invocation: true`. Un comando no salta ninguna regla: rigen los gates de rama y de aislamiento.
 
 ## Cómo se combinan los documentos de arquitectura
 - `docs/architecture.md` rige **todo el código nuevo**. Su sección «Rol» describe la perspectiva con la que el implementer diseña y el reviewer evalúa; no cambia quién hace qué (ver «Rol obligatorio»).
@@ -81,7 +84,7 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
 - «Plantilla institucional», en esos documentos, es el proyecto base descrito en `docs/architecture-base.md`; si no hay plantilla, léase «código existente».
 
 ## Protocolo de arranque
-1. Leer este mapa, el backlog y `progress/current.md`.
+1. Leer este mapa, el backlog, `progress/current.md` y `aprendizajes.md`. Si el hook avisa de fallos sin revisar, verlos con `python .claude/hooks/aprendizajes.py pendientes` y tratarlos (regla 13).
 2. Validar que haya como máximo una unidad `in_progress`; si no hay una activa y el humano no indicó otra, elegir la unidad `pending` de menor `id`.
 3. Si la tarea va a cambiar archivos, aplicar el Gate de rama (regla 10) y, ya en la rama definitiva, anotar `git status --porcelain` en `progress/current.md` (para distinguir los cambios previos del humano). El orden importa: `progress/current.md` también es versionado y no se escribe en una rama de integración.
 4. Consultar la última *Línea base* de `docs/verification.md`. **No ejecutar pruebas al arrancar**; si el humano pide la suite completa, avisar del tiempo observado y reportar cualquier fallo preexistente antes de editar nada.
@@ -93,6 +96,7 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
 | `entregas/ENT-*.md` | Entregas recibidas del harness de planificación (copia fiel, intocable; regla 12). Fuente de negocio del harness de documentación | Al recibir una entrega y al descomponer sus historias |
 | `progress/current.md` | Estado de la sesión activa | Siempre, al empezar |
 | `progress/history.md` | Bitácora de sesiones anteriores | Si necesitas contexto histórico |
+| `aprendizajes.md` | Errores ya vividos y la regla para no repetirlos; comandos rechazados (reglas 13 y 14) | Siempre, al empezar, y cuando algo falle |
 | `docs/architecture.md` | Reglas de arquitectura para todo lo nuevo (documento del humano, intacto) | Antes de diseñar o implementar |
 | `docs/stack.md` | Reglas de stack y específicas del proyecto (documento del humano) | Antes de diseñar o implementar |
 | `.claude/skills/conventional-commit/SKILL.md` | Estándar de commits (documento del humano, intacto) | Cada vez que se haga un commit |
@@ -103,6 +107,8 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
 | `CHECKPOINTS.md` | Criterios objetivos de estado final | Al revisar |
 | `.claude/agents/` | Roles: leader, implementer, reviewer, explorer | Si orquestas |
 | `.claude/hooks/proteger-ramas.py` + `.claude/settings.json` | Hook que bloquea escrituras en las ramas de integración (regla 10) | Si el hook bloquea o cambian las ramas de integración |
+| `.claude/hooks/aprendizajes.py` | Hook que registra fallos y peticiones del día; `pendientes` los lista y `revisado` quita los fallos tratados | Al arrancar y al cerrar |
+| `.claude/skills/` | Comandos propios del proyecto (regla 14) | Al proponer un comando nuevo |
 | `docs/BOOTSTRAP.md` | Procedimiento del harness base (tras el bootstrap): modo actualización | Solo al actualizar el harness |
 | [POR ADAPTAR: documentación del proyecto que merezca enlace (skills del proyecto, guías de despliegue, sistema de diseño…), con cuándo leerla] | | |
 
@@ -126,7 +132,7 @@ Sí puede editar: `docs/` (salvo los documentos del humano de la regla 8), `.cla
 - Los subagentes responden en una línea con la ruta a su informe.
 
 ## Cierre de sesión
-Campo `verificacion` de cada unidad cerrada reflejando lo realmente ejecutado; revisión `APPROVED`; estado correcto en el backlog; resumen de `progress/current.md` añadido al final de `progress/history.md` (append-only); `current.md` vaciado a su plantilla; repo limpio (sin temporales ni restos de depuración según `docs/conventions.md`; sin ocultar los cambios preexistentes del humano); y, como último paso, el commit de IA.
+Primero, `python .claude/hooks/aprendizajes.py pendientes`: cada fallo y cada rechazo del revisor queda en `aprendizajes.md` o se descarta por no enseñar nada, y después se ejecuta `python .claude/hooks/aprendizajes.py revisado`; si hay peticiones repetidas, se propone el comando (regla 14). Luego: campo `verificacion` de cada unidad cerrada reflejando lo realmente ejecutado; revisión `APPROVED`; estado correcto en el backlog; resumen de `progress/current.md` añadido al final de `progress/history.md` (append-only); `current.md` vaciado a su plantilla; repo limpio (sin temporales ni restos de depuración según `docs/conventions.md`; sin ocultar los cambios preexistentes del humano); y, como último paso, el commit de IA.
 
 ## Anti teléfono descompuesto
 Los subagentes escriben su resultado en `progress/` y devuelven **una línea** con la referencia al archivo.

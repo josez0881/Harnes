@@ -20,7 +20,7 @@ Plantillas de cada archivo: `./.claude/templates/plantillas.md`. Léelas antes d
 
 ## 2. Modo de trabajo según el estado del repositorio
 
-**Antes de nada**, comprueba Python y ejecuta `python scripts/backlog.py resumen` y `verificar` (ver `CLAUDE.md`), y lee `progress/current.md`. Si `current.md` describe una sesión en curso, retómala; si está en plantilla, es una sesión nueva. En ambos casos di al usuario en qué fase va, cuál es el `paso_siguiente` y qué `OBS` bloquean, y confirma que sigue vigente.
+**Antes de nada**, comprueba Python y ejecuta `python scripts/backlog.py resumen` y `verificar` (ver `CLAUDE.md`), y lee `progress/current.md` y `aprendizajes.md` (errores que no debes repetir). Si `current.md` describe una sesión en curso, retómala; si está en plantilla, es una sesión nueva. En ambos casos di al usuario en qué fase va, cuál es el `paso_siguiente` y qué `OBS` bloquean, y confirma que sigue vigente.
 
 1. Si `docs/` no existe → **Fase A**.
 2. Si existe → **léelo antes de escribir** (empieza por `docs/00_capabilities.md` y la tabla de la épica afectada) y trabaja en la fase que pida el usuario. No regeneres lo ya existente: **actualiza** y deja el cambio en el Registro de cambios de la historia.
@@ -150,6 +150,7 @@ Plantillas en `./.claude/templates/plantillas.md` §10. El chat se agota o se co
 - **Destino de lo confirmado:** cada ítem confirmado lleva el archivo o ID donde quedó incorporado; mientras no esté en `docs/`, dice `por incorporar`.
 - **`current.md` no es fuente de verdad.** Algo confirmado en `current.md` pero no incorporado a `docs/` todavía no es un requisito. Los requisitos viven solo en `docs/`.
 - **Actualiza** `posicion` y `actualizado` en `backlog.json` cada vez que cambien la fase, el foco o el próximo paso. Cada artefacto que crees entra en `backlog.json` en el mismo cambio.
+- **Aprendizajes:** si algo te falló, no edites `aprendizajes.md`: escribe en `current.md` → *Aprendizajes propuestos* qué falló, la causa y una regla concreta. El leader lo registra antes de vaciar `current.md`.
 - **Al cerrar la sesión:** añade una entrada al final de `history.md` (no edites entradas anteriores) y deja `current.md` en su plantilla. Si quedan preguntas abiertas, pasan a `OBS` antes de vaciar `current.md`. Antes de cerrar, ejecuta `python scripts/backlog.py verificar` hasta que no haya errores y comprueba que `paso_siguiente` dice qué hacer al volver.
 
 ## 11. Cierre de épica y entrega (Fase E)

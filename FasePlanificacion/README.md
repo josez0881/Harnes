@@ -66,6 +66,19 @@ python scripts/backlog.py
 
 Requiere Python 3.8 o superior. El harness lo comprueba al iniciar y, si falta, pide instalarlo.
 
+## Aprendizajes y comandos propios
+
+```
+aprendizajes.md                 errores, causa y regla para no repetirlos
+├── fallos de herramientas      los anota el hook .claude/hooks/aprendizajes.py
+├── rechazos del Revisor        los registra el leader
+└── correcciones tuyas          las registra el leader
+```
+
+- Las reglas se muestran al iniciar cada sesión. Si un error se repite, el leader te propone un control más fuerte.
+- Si pides lo mismo más de una vez en el día, el leader te propone guardarlo como comando (`/<nombre>`). Solo lo crea si confirmas.
+- El hook guarda tus peticiones del día, recortadas, en `progress/.registro-dia.jsonl`: es local y no se versiona. Oculta contraseñas y tokens evidentes, no todos.
+
 ## Qué decides tú
 
 - Aprobar cada fase antes de pasar a la siguiente.
@@ -76,6 +89,7 @@ Requiere Python 3.8 o superior. El harness lo comprueba al iniciar y, si falta, 
 - Copiar la entrega y pegar el retorno.
 - Confirmar `Validada`.
 - Confirmar cada commit.
+- Aceptar o rechazar cada comando propio que te proponga.
 
 ## Cambios después de la entrega
 
@@ -91,3 +105,4 @@ Si cambia una historia ya entregada:
 2. **Las puertas son instrucciones, no mecanismos.** La independencia del Revisor depende de que abras una sesión nueva. [Inferencia] Si lo haces en la misma sesión que redactó, pierdes buena parte del valor de esa revisión.
 3. **No hay camino corto.** Un cambio pequeño en una historia pasa por revisión DoR y por una `ENT` nueva. Si en la práctica te resulta pesado, conviene definir un flujo ligero para cambios menores.
 4. **El contrato con el implementador vive solo en la entrega.** Como no tocamos el BOOTSTRAP de desarrollo, que lo siga depende de que ese harness lea las instrucciones y el formato de retorno. Pruébalo primero con una entrega pequeña.
+5. **Los aprendizajes recuerdan, no impiden.** El hook asegura el registro del fallo; escribir una buena regla y cumplirla depende del agente.

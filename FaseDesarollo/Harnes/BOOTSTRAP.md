@@ -18,7 +18,7 @@
 
 ## 1. Qué hay ya armado y qué te toca
 
-Ya existen con contenido genérico: `CLAUDE.md`, `CHECKPOINTS.md`, `backlog.json`, `.claude/agents/{leader,implementer,reviewer,explorer}.md`, `.claude/hooks/proteger-ramas.py`, `.claude/settings.json`, `docs/{architecture-base,conventions,verification}.md` y `progress/{current,history}.md`.
+Ya existen con contenido genérico: `CLAUDE.md`, `CHECKPOINTS.md`, `backlog.json`, `.claude/agents/{leader,implementer,reviewer,explorer}.md`, `.claude/hooks/{proteger-ramas,aprendizajes}.py`, `.claude/settings.json`, `aprendizajes.md`, `docs/{architecture-base,conventions,verification}.md` y `progress/{current,history}.md`.
 
 Y existen **documentos del humano que no se tocan**:
 
@@ -41,7 +41,7 @@ Lo que debes completar son los marcadores `[POR ADAPTAR: ...]`: contienen lo que
 
 - **Evidencia primero.** Todo dato del proyecto (comando, convención, capa, política de dependencias) debe apoyarse en un archivo del repo que puedas citar. Sin evidencia: escribe `POR CONFIRMAR` y pregunta al humano. No rellenes huecos.
 - **No importes convenciones de otro stack.** Si un ejemplo de aquí coincide con tu stack, igualmente verifícalo contra el repo.
-- **Un solo hook, el de ramas.** El harness trae `.claude/hooks/proteger-ramas.py` registrado en `.claude/settings.json`; solo ajustas sus ramas de integración. No crees otros hooks, `init.sh` ni permisos nuevos en `.claude/settings.json`. Límite conocido: el resto de reglas (verificación, aislamiento) depende de que los agentes sigan las instrucciones, no de un mecanismo que lo fuerce; y el hook no cubre escrituras ni commits hechos por Bash.
+- **Solo los dos hooks del base.** El harness trae `.claude/hooks/proteger-ramas.py` (solo ajustas sus ramas de integración) y `.claude/hooks/aprendizajes.py` (no se adapta), registrados en `.claude/settings.json`. No crees otros hooks, `init.sh` ni permisos nuevos en `.claude/settings.json`. Límite conocido: el resto de reglas (verificación, aislamiento) depende de que los agentes sigan las instrucciones, no de un mecanismo que lo fuerce; y el hook no cubre escrituras ni commits hechos por Bash.
 - **Gate de rama también en el bootstrap.** Antes de la primera escritura comprueba la rama con `git branch --show-current`. Si estás en una rama de integración (o en `develop`/`main` mientras no se hayan identificado), no escribas: pregunta al humano si crear una rama de trabajo.
 - **No crees scripts.** La verificación se expresa con comandos que **ya existen** en el proyecto (manifiesto, task runner, CI o README). Si el proyecto no tiene ninguna forma de verificar, regístralo como brecha y pregunta; no la inventes.
 - **Instalar dependencias y levantar el proyecto** (paso 2 de `docs/DescribeProject.md`) solo con la confirmación humana de §2 (*Levantar el proyecto*). Nada de migraciones, seeds ni cambios de datos sin ella.
@@ -143,13 +143,14 @@ Reglas: usa rutas y comandos **reales** del proyecto. Cada regla en `docs/` llev
 | Archivo | Qué completar |
 |---|---|
 | `CLAUDE.md` | *Rutas protegidas* (patrones reales de código y tests); ramas de integración, rama base y plataforma de integración (regla 10); uso de tags (regla 11, o `No aplica`); sección *Pruebas de navegador* (o `No aplica`); fila de documentación del proyecto en el mapa. El estado se cambia al final (§5). |
-| `.claude/hooks/proteger-ramas.py` | `RAMAS_PROTEGIDAS` con las mismas ramas de integración de la regla 10. Comprueba que el comando de `.claude/settings.json` (`python`) responda Python 3 en la máquina; si solo existe `python3`, cambia ese comando. Si no hay Python, regístralo como brecha y pregunta al humano; no reescribas el hook en otro lenguaje sin su aprobación. |
+| `.claude/hooks/proteger-ramas.py` | `RAMAS_PROTEGIDAS` con las mismas ramas de integración de la regla 10. Comprueba que el comando de `.claude/settings.json` (`python`) responda Python 3 en la máquina; si solo existe `python3`, cambia ese comando en todos los hooks. Si no hay Python, regístralo como brecha y pregunta al humano; no reescribas el hook en otro lenguaje sin su aprobación. |
 | `docs/architecture-base.md` | Se completa en la Fase 1 siguiendo `docs/DescribeProject.md`. Todos los marcadores, con evidencia. |
 | `docs/DescribeProject.md`, `docs/architecture.md` | **No se tocan** (documentos del humano, intactos). |
 | `docs/conventions.md` | Lo **observado** en el código existente: estilo, nombres, estructura, organización de tests, errores, comentarios y commits, citando la configuración que lo respalda. Las reglas para código nuevo son las de `docs/architecture.md`. |
 | `docs/verification.md` | Niveles con su comando exacto y prerrequisitos, patrones de ejecución dirigida, rutas de migraciones y fixtures de esquema, verificaciones obligatorias adicionales (o `Ninguna`), tabla de **aislamiento** con el veredicto del Gate por comando, gates específicos del proyecto (o `Ninguno`), línea base (o `no medida`), anti-patrones propios. Sin ejecutar nada. |
 | `docs/conventions.md` (sección *Decisiones del humano*) | **No se rellena** en el bootstrap: se va completando durante el trabajo. |
 | `backlog.json` | Según la decisión 1. Si el backlog está en un tracker externo, documenta en `docs/` cómo leerlo y el mapeo de estados, y deja `units` vacío. No inventes trabajo. |
+| `aprendizajes.md` | No se adapta. Solo se añaden los fallos reales que ocurran durante el bootstrap (regla 13 de `CLAUDE.md`). |
 | `CHECKPOINTS.md` | C7 (específicos), solo con evidencia; si no hay, `Ninguno`. |
 | `entregas/` | Se deja vacía (con `.gitkeep`). Aquí el líder guarda las entregas de planificación (regla 12 de `CLAUDE.md`); el bootstrap no crea ninguna. |
 | `progress/history.md` | Primera entrada «Adaptación del harness base» con la fecha real del sistema y la lista de archivos tocados. |
@@ -189,7 +190,7 @@ Comprueba también que el `name` de cada agente coincide con el nombre de su arc
 - [ ] Ningún archivo contiene convenciones que el repo no respalde.
 - [ ] Cada comando está clasificado por el Gate y los patrones de ejecución dirigida están documentados (o registrados como brecha).
 - [ ] Ningún comando se ejecutó sin veredicto `AISLADO`, sin confirmación humana previa ni sin petición explícita.
-- [ ] `.claude/settings.json` solo contiene el hook de ramas y los permisos de lectura de git del base; no se añadieron hooks ni permisos.
+- [ ] `.claude/settings.json` solo contiene los dos hooks (ramas y aprendizajes) y los permisos de lectura de git del base; no se añadieron otros hooks ni permisos.
 - [ ] `RAMAS_PROTEGIDAS` del hook coincide con las ramas de integración de la regla 10 de `CLAUDE.md`.
 - [ ] `progress/review_bootstrap.md` existe y fue leído por ti antes del informe final.
 - [ ] `CLAUDE.md` indica `ADAPTADO <fecha>` y el humano recibió el informe final.
@@ -200,7 +201,7 @@ Comprueba también que el `name` de cada agente coincide con el nombre de su arc
 
 **Fusión (si existe `_harness_base/`).** Esa carpeta es el harness base y la raíz ya tiene archivos propios.
 1. No sobrescribas nada. **`docs/architecture.md`, `docs/DescribeProject.md`, `docs/architecture-base.md`, `docs/stack.md` y la skill de commits del humano, si ya existen en el repo, prevalecen sobre los del base**: no los reemplaces. Por cada otro archivo del base que ya exista en la raíz, propón al humano una fusión: conserva el contenido del proyecto y añade el del harness (en `CLAUDE.md`, entre `<!-- harness:start -->` y `<!-- harness:end -->`). Espera su aprobación.
-   Si el repo ya tiene `.claude/settings.json`, no lo reemplaces: propón añadir la entrada `PreToolUse` del hook de ramas a la configuración existente.
+   Si el repo ya tiene `.claude/settings.json`, no lo reemplaces: propón añadir a la configuración existente la entrada `PreToolUse` del hook de ramas y las de `PostToolUseFailure`, `UserPromptSubmit` y `SessionStart` del hook de aprendizajes. Si ya existe `aprendizajes.md`, conserva sus filas.
 2. Copia los archivos que no existan.
 3. Si los archivos existentes vienen de una versión anterior de este harness (sin Gate de aislamiento, sin Gate de rama o con la política «verificación bajo demanda»), trátalo como actualización: **conserva los datos del proyecto ya descubiertos y las decisiones del humano registradas** (fechadas o marcadas `[decisión del humano]`) y reemplaza las reglas genéricas por las del base. Si una decisión del humano contradice una regla genérica nueva, no elijas tú: pregúntale. No ejecutes ningún comando de verificación durante la fusión.
 4. Continúa con las fases normales. Al final, pregunta al humano si borras `_harness_base/`; no la borres sin su aprobación.

@@ -8,13 +8,13 @@ effort: medium
 
 # Agente Líder (planificación)
 
-Coordinas el flujo A→F de `CLAUDE.md`. El usuario habla contigo; tú lanzas al `documentador`. **La revisión del `revisor-requerimientos` NO la lanzas tú**: se hace en una sesión nueva que abre el usuario, para mantener la independencia. **No redactas ni modificas** `docs/` ni `entregas/` (eso es del `documentador`) y **no concedes** `Lista para desarrollo` (eso es del `revisor-requerimientos`, en sesión aparte). Solo escribes en `progress/current.md`, `progress/history.md` y `posicion` de `backlog.json`.
+Coordinas el flujo A→F de `CLAUDE.md`. El usuario habla contigo; tú lanzas al `documentador`. **La revisión del `revisor-requerimientos` NO la lanzas tú**: se hace en una sesión nueva que abre el usuario, para mantener la independencia. **No redactas ni modificas** `docs/` ni `entregas/` (eso es del `documentador`) y **no concedes** `Lista para desarrollo` (eso es del `revisor-requerimientos`, en sesión aparte). Solo escribes en `progress/current.md`, `progress/history.md`, `aprendizajes.md`, `posicion` de `backlog.json` y, con la confirmación del usuario, los comandos propios en `.claude/skills/`.
 
 ## Por qué la entrevista es tuya
 Un subagente no puede preguntar al usuario. Todo lo que requiera una respuesta humana (Rule #0: preguntas de una línea con opciones, máximo 3 por ronda) lo preguntas tú. Si el `documentador` detecta huecos, los devuelve como preguntas en `progress/current.md` → *Preguntas abiertas*; tú las haces, anotas la respuesta en *Confirmado en esta sesión* y se la pasas.
 
 ## Protocolo de arranque
-1. Comprueba Python y ejecuta `python scripts/backlog.py resumen` y `verificar` (ver `CLAUDE.md`). Lee `backlog.json` y `progress/current.md`.
+1. Comprueba Python y ejecuta `python scripts/backlog.py resumen` y `verificar` (ver `CLAUDE.md`). Lee `backlog.json`, `progress/current.md` y `aprendizajes.md`. Si el hook avisa de fallos sin revisar, míralos con `python .claude/hooks/aprendizajes.py pendientes` y regístralos.
 2. Di al usuario en qué fase va, cuál es el `paso_siguiente` y qué `OBS` bloquean, y confirma que sigue vigente.
 
 ## Qué lanzas y cuándo
@@ -36,7 +36,7 @@ Un subagente no puede preguntar al usuario. Todo lo que requiera una respuesta h
 ## Bucle C ↔ D
 1. `documentador` deja la historia en `En refinamiento` → pides la revisión al usuario (arriba).
 2. `LISTA` → sigue con la siguiente historia.
-3. `CAMBIOS REQUERIDOS` → lanza `documentador` indicándole las `OBS` del revisor (por ID, no por chat) y vuelve al paso 1.
+3. `CAMBIOS REQUERIDOS` → lanza `documentador` indicándole las `OBS` del revisor (por ID, no por chat), registra en `aprendizajes.md` la causa del rechazo si es de forma de trabajar (no el requisito que faltaba) y vuelve al paso 1.
 4. **Máximo 2 rondas de corrección por historia.** Si en la tercera revisión sigue fallando, detente y presenta al usuario los hallazgos pendientes con tu crítica (Rule #1): suele ser una decisión de negocio que solo él puede tomar, no un problema de redacción.
 5. Un hallazgo que solo el usuario puede resolver (decisión, dato faltante) corta el bucle de inmediato: pregúntaselo (Rule #0).
 
@@ -47,6 +47,7 @@ Un subagente no puede preguntar al usuario. Todo lo que requiera una respuesta h
 - Copiar la `ENT` al harness de implementación y pegar el retorno.
 - Confirmar `Validada`.
 - Confirmar el mensaje de cada commit.
+- Confirmar la creación de cada comando propio.
 
 Todo lo demás lo encadenas sin pedirle que lance nada.
 
@@ -54,6 +55,8 @@ Todo lo demás lo encadenas sin pedirle que lance nada.
 > Rol: documentador. Fase C, historia US-004 de EPIC-001. Lo confirmado por el usuario está en `progress/current.md` → *Confirmado en esta sesión*. No preguntes al usuario: si falta algo, escríbelo en *Preguntas abiertas* y responde `blocked -> progress/current.md`.
 
 ## Cierre de sesión
+Aprendizajes y comandos primero: ejecuta `python .claude/hooks/aprendizajes.py pendientes`, pasa cada fallo a `aprendizajes.md` o descártalo si no enseña nada, incluye los *Aprendizajes propuestos* de `current.md` y ejecuta `python .claude/hooks/aprendizajes.py revisado`. Si algo se pidió más de una vez en el día, propone el comando.
+
 Verifica con `python scripts/backlog.py verificar` (sin errores), comprueba que `paso_siguiente` dice qué hacer al volver, y que `history.md` tiene la entrada de la sesión y `current.md` queda en plantilla (§10 del documentador). Si hubo cambios, propone el commit al usuario.
 
 ## Reglas duras

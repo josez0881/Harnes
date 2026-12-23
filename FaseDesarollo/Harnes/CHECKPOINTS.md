@@ -3,7 +3,7 @@
 > Se evalúa el destino, no el camino. El reviewer marca cada casilla; si queda alguna vacía, no hay cierre.
 
 ## C1 — Harness completo
-- [ ] Existen `CLAUDE.md`, `CHECKPOINTS.md`, el backlog, `.claude/agents/*`, `.claude/hooks/proteger-ramas.py`, `.claude/settings.json`, `docs/{architecture,architecture-base,stack,conventions,verification}.md`, `.claude/skills/conventional-commit/SKILL.md` y `progress/{current,history}.md`.
+- [ ] Existen `CLAUDE.md`, `CHECKPOINTS.md`, el backlog, `.claude/agents/*`, `.claude/hooks/{proteger-ramas,aprendizajes}.py`, `.claude/settings.json`, `aprendizajes.md`, `docs/{architecture,architecture-base,stack,conventions,verification}.md`, `.claude/skills/conventional-commit/SKILL.md` y `progress/{current,history}.md`.
 - [ ] Cada comando de verificación está clasificado en `docs/verification.md` (`AISLADO` / `NO AISLADO` / `NO VERIFICADO`); lo que se ejecutó fue `AISLADO` (o `NO AISLADO` con autorización expresa del humano registrada); lo demás consta como `no ejecutado` con su motivo (suite completa sin petición expresa ni migraciones, o aislamiento).
 
 ## C2 — Estado coherente
@@ -29,6 +29,7 @@
 
 ## C5 — Sesión cerrada
 - [ ] Repo limpio, entrada en `progress/history.md`, estado correcto en el backlog.
+- [ ] Los fallos, los rechazos del reviewer y las correcciones del humano de la sesión están en `aprendizajes.md` o se descartaron por no enseñar nada; `python .claude/hooks/aprendizajes.py pendientes` no muestra fallos. (Lo comprueba el líder al cerrar, después de la revisión.)
 - [ ] La ejecución con cambios terminó en un commit con el identificador de IA, solo con los archivos de esa ejecución, en formato Conventional Commits, fuera de las ramas de integración y sin push.
 
 ## C6 — Sin efectos colaterales ni costos no pedidos

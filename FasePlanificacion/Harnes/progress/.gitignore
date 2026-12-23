@@ -1,0 +1,3 @@
+# Registro local de fallos y peticiones (.claude/hooks/aprendizajes.py)
+.registro-dia.jsonl
+.registro-dia.tmp
